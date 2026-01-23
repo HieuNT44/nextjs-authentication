@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5.0, user-scalable=yes">
+  <title>PDF.js viewer</title>
+  <link rel="stylesheet" href="https://mozilla.github.io/pdf.js/web/viewer.css">
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      overflow: hidden;
+    }
+    #outerContainer {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+    }
+  </style>
+</head>
+<body tabindex="0">
+  <div id="outerContainer">
+    <iframe 
+      id="pdfViewerFrame" 
+      src="https://mozilla.github.io/pdf.js/web/viewer.html" 
+      style="width: 100%; height: 100vh; border: none;"
+      allow="fullscreen"
+    ></iframe>
+  </div>
+  <script>
+    (function() {
+      const params = new URLSearchParams(window.location.search);
+      const file = params.get('file');
+      
+      if (file) {
+        const iframe = document.getElementById('pdfViewerFrame');
+        // Use the file URL directly - blob URLs work because they're same-origin
+        iframe.src = `https://mozilla.github.io/pdf.js/web/viewer.html?file=${encodeURIComponent(file)}`;
+      }
+    })();
+  </script>
+</body>
+</html>
+
