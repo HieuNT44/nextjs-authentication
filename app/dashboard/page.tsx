@@ -82,7 +82,7 @@ export default function DashboardPage() {
   }, [user]);
 
   const loadQuizHistory = () => {
-    if (!user) return;
+    if (!user || typeof window === "undefined") return;
     const quizHistoryData = localStorage.getItem(`quiz_history_${user.uid}`);
     if (quizHistoryData) {
       try {
@@ -95,7 +95,7 @@ export default function DashboardPage() {
   };
 
   const loadReadingStats = () => {
-    if (!user) return;
+    if (!user || typeof window === "undefined") return;
 
     // Load total documents (for now, we'll use 1 as we only have one PDF)
     const totalDocs = 1;
@@ -462,17 +462,19 @@ export default function DashboardPage() {
                       <div className="flex items-center gap-4">
                         <div className="text-right">
                           <p className="text-sm font-medium">
-                            {(() => {
-                              const savedPage = localStorage.getItem(
-                                `reading_page_${user?.uid}`
-                              );
-                              const lastPage = savedPage
-                                ? parseInt(savedPage, 10)
-                                : 0;
-                              return lastPage > 0
-                                ? `Trang ${lastPage}`
-                                : "Chưa đọc";
-                            })()}
+                            {typeof window !== "undefined" && user
+                              ? (() => {
+                                  const savedPage = localStorage.getItem(
+                                    `reading_page_${user.uid}`
+                                  );
+                                  const lastPage = savedPage
+                                    ? parseInt(savedPage, 10)
+                                    : 0;
+                                  return lastPage > 0
+                                    ? `Trang ${lastPage}`
+                                    : "Chưa đọc";
+                                })()
+                              : "Chưa đọc"}
                           </p>
                           <p className="text-xs text-muted-foreground">
                             Tiến độ: 25%
